@@ -14,12 +14,12 @@ const runHyperframes = (args) => {
     execFileSync("node", [skillCli, ...args], { stdio: "inherit" });
   else execFileSync(localCli, args, { stdio: "inherit" });
 };
-const fps = 60;
+// Demo runs at 120 fps / 2560×1440; Finder loops stay at 60 fps.
 const compositions = [
-  ["index.html", "demo", 15],
-  ["compositions/thumbnails.html", "finder-thumbnails", 4],
-  ["compositions/quick-look.html", "quick-look", 3],
-  ["compositions/preview-pane.html", "preview-pane", 3],
+  ["index.html", "demo", 15, 120],
+  ["compositions/thumbnails.html", "finder-thumbnails", 4, 60],
+  ["compositions/quick-look.html", "quick-look", 3, 60],
+  ["compositions/preview-pane.html", "preview-pane", 3, 60],
 ];
 const requested = process.argv.slice(2);
 for (const name of requested) {
@@ -28,7 +28,7 @@ for (const name of requested) {
 }
 const scratch = await mkdtemp(join(tmpdir(), "gltf-hyperframes-"));
 try {
-  for (const [composition, name, seconds] of compositions) {
+  for (const [composition, name, seconds, fps] of compositions) {
     if (requested.length && !requested.includes(name)) continue;
     const movie = join(scratch, name + ".mp4");
     runHyperframes([
@@ -44,6 +44,8 @@ try {
       movie,
     ]);
     if (name === "demo") await rename(movie, join(root, "../docs/demo.mp4"));
+    // WebP keeps a 60 fps subsample so the README asset stays a sensible size.
+    const webpFps = Math.min(fps, 60);
     const framesDir = join(scratch, name + "-frames");
     await mkdir(framesDir, { recursive: true });
     execFileSync(
@@ -55,7 +57,7 @@ try {
         "-i",
         name === "demo" ? join(root, "../docs/demo.mp4") : movie,
         "-vf",
-        `fps=${fps}`,
+        `fps=${webpFps}`,
         join(framesDir, "f%04d.png"),
       ],
       { stdio: "inherit" },
@@ -63,12 +65,12 @@ try {
     const frames = (await readdir(framesDir))
       .filter((file) => file.endsWith(".png"))
       .sort();
-    if (frames.length !== fps * seconds)
+    if (frames.length !== webpFps * seconds)
       throw Error(`Incomplete render of ${composition}: ${frames.length} frames`);
     const encoded = join(scratch, name + ".webp");
     const inputs = frames.flatMap((file, i) => [
       "-d",
-      String(Math.round(((i + 1) * 1000) / fps) - Math.round((i * 1000) / fps)),
+      String(Math.round(((i + 1) * 1000) / webpFps) - Math.round((i * 1000) / webpFps)),
       join(framesDir, file),
     ]);
     execFileSync(
@@ -76,7 +78,7 @@ try {
       [
         "-loop",
         "0",
-        ...(name === "demo" ? ["-lossy", "-q", "77"] : ["-lossless"]),
+        ...(name === "demo" ? ["-lossy", "-q", "82"] : ["-lossless"]),
         ...inputs,
         "-o",
         encoded,

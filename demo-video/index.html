@@ -10,6 +10,9 @@
       }
       body {
         margin: 0;
+        width: 2560px;
+        height: 1440px;
+        overflow: hidden;
         font:
           13px -apple-system,
           BlinkMacSystemFont,
@@ -24,6 +27,8 @@
         height: 720px;
         overflow: hidden;
         border-radius: 13px;
+        /* Logical 1280×720 layout, rendered at 2× for the hi-res export. */
+        zoom: 2;
         background: url("./assets/readme/screenshot.png") -274.29px -105.71px /
           1828.57px 1028.57px;
       }
@@ -442,9 +447,9 @@
       data-composition-id="demo"
       data-start="0"
       data-duration="15"
-      data-width="1280"
-      data-height="720"
-      data-fps="60"
+      data-width="2560"
+      data-height="1440"
+      data-fps="120"
     >
       <video
         id="model"

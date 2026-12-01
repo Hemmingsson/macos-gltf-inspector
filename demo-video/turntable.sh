@@ -65,12 +65,12 @@ xcrun swiftc -parse-as-library demo-video/turntable.swift \
   -Xlinker -rpath -Xlinker "$frameworks" \
   -o "$scratch/turntable"
 
-# All-intra (-g 1 / keyint=1) so HyperFrames can seek every frame without B-frame jitter.
+# Hi-res (1488×1336) all-intra 120 fps so HyperFrames can seek every frame without B-frame jitter.
 "$scratch/turntable" "$prepared" | ffmpeg -hide_banner -loglevel error \
-  -framerate 60 -f image2pipe -c:v png -i - \
-  -f lavfi -i color=c=0xeceef0:s=744x668:r=60 \
+  -framerate 120 -f image2pipe -c:v png -i - \
+  -f lavfi -i color=c=0xeceef0:s=1488x1336:r=120 \
   -filter_complex "[1:v][0:v]overlay=shortest=1:format=auto,format=yuv420p" \
-  -c:v libx264 -crf 14 -g 1 -keyint_min 1 -bf 0 -pix_fmt yuv420p -movflags +faststart \
+  -c:v libx264 -crf 12 -preset slow -g 1 -keyint_min 1 -bf 0 -pix_fmt yuv420p -movflags +faststart \
   "$scratch/turntable.mp4"
 
 mv "$scratch/turntable.mp4" demo-video/turntable.mp4
