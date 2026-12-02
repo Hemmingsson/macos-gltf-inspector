@@ -10,9 +10,6 @@
       }
       body {
         margin: 0;
-        width: 2560px;
-        height: 1440px;
-        overflow: hidden;
         font:
           13px -apple-system,
           BlinkMacSystemFont,
@@ -21,16 +18,31 @@
         color: #1d1d1f;
         -webkit-font-smoothing: antialiased;
       }
+      /* Full-bleed Tahoe wallpaper; the app floats on top with a real drop shadow. */
       main {
         position: relative;
+        width: 2560px;
+        height: 1440px;
+        overflow: hidden;
+        background: #0a0670 url("./assets/readme/tahoe-dark.jpg") center / cover
+          no-repeat;
+      }
+      #app {
+        position: absolute;
+        left: 50%;
+        top: 50%;
         width: 1280px;
         height: 720px;
         overflow: hidden;
         border-radius: 13px;
-        /* Logical 1280×720 layout, rendered at 2× for the hi-res export. */
-        zoom: 2;
+        transform: translate(-50%, -50%) scale(1.4);
+        transform-origin: center center;
         background: url("./assets/readme/screenshot.png") -274.29px -105.71px /
           1828.57px 1028.57px;
+        box-shadow:
+          0 50px 120px rgba(0, 0, 0, 0.55),
+          0 12px 36px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(0, 0, 0, 0.18);
       }
       #model {
         position: absolute;
@@ -451,6 +463,7 @@
       data-height="1440"
       data-fps="120"
     >
+      <div id="app">
       <video
         id="model"
         class="clip"
@@ -768,6 +781,7 @@
           stroke-width="2"
         />
       </svg>
+      </div>
     </main>
     <script src="./scene.js"></script>
   </body>

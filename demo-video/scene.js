@@ -5,8 +5,12 @@ const wireRow = rows[1];
 const cursor = document.querySelector("#cursor");
 const sidebar = document.querySelector("#sidebar");
 
-const paintY = document.querySelector("#paint").getBoundingClientRect().y + 12;
-const wheelY = document.querySelector("#wheel").getBoundingClientRect().y + 12;
+const app = document.querySelector("#app");
+const appTop = app.getBoundingClientRect().top;
+const paintY =
+  document.querySelector("#paint").getBoundingClientRect().top - appTop + 12;
+const wheelY =
+  document.querySelector("#wheel").getBoundingClientRect().top - appTop + 12;
 
 const pointer = { x: 686, y: 381 };
 const clock = { time: 0 };
