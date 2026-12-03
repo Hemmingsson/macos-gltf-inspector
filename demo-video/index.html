@@ -101,7 +101,7 @@
         width: 28px;
         height: 28px;
         border-radius: 7px;
-        background: #007aff;
+        background: #0068dd;
         color: white;
         display: grid;
         place-items: center;
@@ -156,7 +156,7 @@
         mask-image: url("./assets/icons/inspector/node-mesh.svg");
       }
       .item.material {
-        color: #a06bd6;
+        color: #9061c1;
       }
       .item.material .glyph {
         -webkit-mask-image: url("./assets/icons/inspector/node-material.svg");
@@ -170,7 +170,7 @@
         box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.32);
       }
       #wheel {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       #sidebar.material #wheel,
@@ -179,11 +179,11 @@
         color: #6e6e73;
       }
       #sidebar.material #paint {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       #sidebar.mesh #wheel {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       #valid {
@@ -203,7 +203,7 @@
         z-index: 4;
       }
       #valid .check {
-        color: #34c759;
+        color: #197c36;
         font-weight: 700;
       }
       #material-detail,
@@ -382,7 +382,7 @@
       #menu {
         left: 535px;
         top: 43px;
-        width: 210px;
+        width: 250px;
       }
       #menu-panel {
         padding: 5px;
@@ -421,7 +421,7 @@
         font: inherit;
       }
       .hovered {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       .hovered img {
@@ -451,6 +451,26 @@
         z-index: 10;
         pointer-events: none;
       }
+      #demo-controls { position:absolute; left:650px; top:7px; display:flex; gap:5px; z-index:6; }
+      #demo-controls button { border:0; border-radius:7px; padding:7px 9px; background:#eceef0; color:#252527; font:inherit; }
+      #appearance { width:46px; }
+      #projection { width:100px; }
+      #environment { width:80px; }
+      #app.dark::before { content:""; position:absolute; inset:0 0 auto; height:45px; background:#303034; z-index:2; }
+      #environment-panel { position:absolute; left:736px; top:46px; width:240px; padding:14px; border-radius:10px; background:#f6f6f8; box-shadow:0 4px 18px #0004; z-index:7; }
+      #environment-panel h3 { margin:0 0 12px; font-size:13px; }
+      #environment-panel button { border:0; border-radius:6px; padding:7px 10px; font:inherit; }
+      #environment-panel .chosen { background:#0068dd; color:white; }
+      #app.dark { color:#eee; background-color:#262628; }
+      #app.dark :is(#sidebar,#inspector-blank,#material-detail,#mesh-detail,#mesh-detail-open) { background:#242426; color:#eee; }
+      #app.dark :is(#doc-card,.cell,.chips span,.factor-bar,#demo-controls button,#wire-chip) { background:#38383b; color:#eee; }
+      #app.dark :is(.item,.fact dt,.section-title,.identity small,#sidebar h2) { color:#babac0; }
+      #app.dark #zoom { background:#38383b; color:#eeeeee; }
+      #app.dark #doc-card small { color:#bababf; }
+      #app.dark #valid { color:#b9ebc6; }
+      #app.dark #valid .check { color:#6cdb8c; }
+      #app.dark #wheel { color:white; }
+      #app.dark #toolbar-fill { background:#303034; }
     </style>
   </head>
   <body>
@@ -464,6 +484,12 @@
       data-fps="120"
     >
       <div id="app">
+      <div id="demo-controls" class="clip" data-start="0" data-duration="15">
+        <button id="appearance" type="button">Light</button>
+        <button id="projection" type="button">Perspective</button>
+        <button id="environment" type="button">Lighting ☀</button>
+      </div>
+      <div id="environment-panel" class="clip" data-start="0" data-duration="15"><h3>Environment</h3><button id="neutral" class="chosen">Neutral</button> <button id="field">Field</button> <button id="studio">Studio</button></div>
       <video
         id="model"
         class="clip"
@@ -550,7 +576,7 @@
         id="material-detail"
         class="clip"
         data-start="3"
-        data-duration="9.1"
+        data-duration="2"
         data-track-index="2"
       >
         <div class="identity">
@@ -647,8 +673,8 @@
       <aside
         id="mesh-detail"
         class="clip"
-        data-start="12.1"
-        data-duration="2.9"
+        data-start="5"
+        data-duration="10"
         data-track-index="2"
       >
         <div class="identity">
@@ -708,8 +734,8 @@
       <div
         id="wire-chip"
         class="clip"
-        data-start="7.2"
-        data-duration="3.5"
+        data-start="6"
+        data-duration="1.2"
         data-track-index="3"
       >
         <img src="./assets/icons/inspector/view-wireframe.svg" alt="" />Wireframe

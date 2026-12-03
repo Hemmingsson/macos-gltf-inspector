@@ -21,22 +21,22 @@ Metal. The app, Quick Look, and Finder thumbnails share one renderer with shadin
 from the Khronos glTF Sample Renderer.
 
 <p align="center">
-  <a href="docs/demo.mp4"><img src="docs/demo.webp" width="100%" alt="Einride AET rotating as the pointer inspects AutonomusWhitePaint, switches to wireframe, and selects Wheel_Single"></a><br>
+  <a href="docs/demo.mp4"><img src="docs/demo.webp" width="100%" alt="glTF Inspector showing mesh and material inspection, wireframe, appearance, projection, and lighting changes"></a><br>
   <small>App</small>
 </p>
 
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
-      <img src="docs/finder-thumbnails.webp" alt="Finder thumbnails of AET_Showcase.glb"><br>
+      <img src="docs/finder-thumbnails.webp" alt="Finder thumbnails of a keyboard, hat, and punsch roll"><br>
       <small>Thumbnails</small>
     </td>
     <td align="center" valign="top" width="33%">
-      <img src="docs/quick-look.webp" alt="Quick Look preview of AET_Showcase.glb"><br>
+      <img src="docs/quick-look.webp" alt="Quick Look stepping through a keyboard, hat, and punsch roll"><br>
       <small>Quick Look</small>
     </td>
     <td align="center" valign="top" width="33%">
-      <img src="docs/preview-pane.webp" alt="Finder preview pane showing AET_Showcase.glb"><br>
+      <img src="docs/preview-pane.webp" alt="Finder preview pane stepping through a keyboard, hat, and punsch roll"><br>
       <small>Preview pane</small>
     </td>
   </tr>

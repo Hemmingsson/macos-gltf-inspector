@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Quick Look · AET_Showcase</title>
+    <title>Quick Look · punsch-roll</title>
     <script src="../node_modules/gsap/dist/gsap.min.js"></script>
     <style>
       * {
@@ -69,7 +69,7 @@
         font-size: 11px;
       }
       #finder-side .group {
-        color: #6e6e73;
+        color: #65656a;
         font-size: 10px;
         font-weight: 600;
         text-transform: uppercase;
@@ -107,7 +107,7 @@
         background: #ddd;
       }
       .file.selected {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       #ql {
@@ -116,9 +116,9 @@
         top: 28px;
         width: 520px;
         height: 420px;
-        border-radius: 12px;
+        border-radius: 22px;
         overflow: hidden;
-        background: #7d7d7d;
+        background: #f5f5f5;
         box-shadow:
           0 0 0 1px rgba(0, 0, 0, 0.2),
           0 22px 48px rgba(0, 0, 0, 0.4);
@@ -130,8 +130,8 @@
         align-items: center;
         gap: 8px;
         padding: 0 12px;
-        background: #3a3a3c;
-        color: #f5f5f7;
+        background: #f7f7f7;
+        color: #484848;
       }
       #titlebar .dots {
         display: flex;
@@ -148,16 +148,16 @@
         flex: 1;
         font-size: 12px;
         font-weight: 600;
-        text-align: center;
+        text-align: left;
       }
       #titlebar .open {
         padding: 4px 10px;
-        border-radius: 6px;
-        background: #555558;
+        border-radius: 14px;
+        background: #e4e4e4;
         font-size: 11px;
         white-space: nowrap;
       }
-      #clip {
+      .model-clip {
         position: absolute;
         left: 0;
         top: 40px;
@@ -194,46 +194,18 @@
           <div class="row">iCloud Drive</div>
         </aside>
         <div id="files">
-          <div class="file">
-            <img src="../finder/cube.webp" alt="" />cube.gltf
-          </div>
-          <div class="file">
-            <img src="../finder/lumen.webp" alt="" />lumenStudio.glb
-          </div>
-          <div class="file">
-            <img src="../finder/boombox.webp" alt="" />boombox.glb
-          </div>
-          <div class="file selected">
-            <img src="../finder/aet.webp" alt="" />AET_Showcase.glb
-          </div>
-          <div class="file">
-            <img src="../finder/aet.webp" alt="" />AET_Gen2.glb
-          </div>
-          <div class="file">
-            <img src="../finder/studio.webp" alt="" />studio_light.glb
-          </div>
-          <div class="file">
-            <img src="../finder/aet.webp" alt="" />Wheel_Single.glb
-          </div>
+<div data-layout-allow-occlusion class="file "><img src="../finder/keyboard.png" alt="" />keyboard_casio_vl-tone.glb</div><div data-layout-allow-occlusion class="file "><img src="../finder/hat.png" alt="" />a_gucci_hat.glb</div><div data-layout-allow-occlusion class="file "><img src="../finder/punsch-roll.png" alt="" />punsch-roll.glb</div>
         </div>
       </div>
-      <div id="ql" class="clip" data-start="0" data-duration="3" data-track-index="1">
+      <div id="ql">
         <div id="titlebar">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <strong>AET_Showcase.glb</strong>
-          <span class="open">Open with glTF Inspector</span>
+          <span style="color:#666666;font-size:17px">⊗ ⊘</span>
+          <strong>punsch-roll.glb</strong>
+          <svg aria-hidden="true" width="15" height="18" viewBox="0 0 16 20"><path d="M8 13V1M4 5l4-4 4 4M4 8H2v10h12V8h-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="open">Open with glTF Inspector</span>
         </div>
-        <video
-          id="clip"
-          class="clip"
-          muted
-          playsinline
-          preload="auto"
-          src="../turntable.mp4"
-          data-start="0"
-          data-duration="3"
-          data-track-index="0"
-        ></video>
+        <video id="clip-keyboard" class="clip model-clip" muted playsinline preload="auto" src="../finder/keyboard.mp4" data-start="0" data-duration="1" data-track-index="0"></video>
+        <video id="clip-hat" class="clip model-clip" muted playsinline preload="auto" src="../finder/hat.mp4" data-start="1" data-duration="1" data-track-index="0"></video>
+        <video id="clip-punsch-roll" class="clip model-clip" muted playsinline preload="auto" src="../finder/punsch-roll.mp4" data-start="2" data-duration="1" data-track-index="0"></video>
       </div>
     </main>
     <script>
@@ -243,7 +215,12 @@
         const x = Math.max(0, Math.min(1, value));
         return x * x * (3 - 2 * x);
       };
+      const names = ['keyboard_casio_vl-tone.glb', 'a_gucci_hat.glb', 'punsch-roll.glb'];
+      const rows = [...document.querySelectorAll('#files .file')];
       function draw() {
+        const selected = Math.min(2, Math.floor(clock.time));
+        rows.forEach((row, index) => row.classList.toggle('selected', index === selected));
+        document.querySelector('#titlebar strong').textContent = names[selected];
         const open =
           smooth((clock.time - 0.15) / 0.35) *
           smooth((2.9 - clock.time) / 0.25);

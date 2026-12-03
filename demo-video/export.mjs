@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rename, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rename, rm, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,15 +11,15 @@ const skillCli = join(root, "../.agents/skills/hyperframes/scripts/plugin-cli.mj
 const localCli = join(root, "node_modules/.bin/hyperframes");
 const runHyperframes = (args) => {
   if (existsSync(skillCli))
-    execFileSync("node", [skillCli, ...args], { stdio: "inherit" });
+    execFileSync("node", [skillCli, "--cli-version", "0.10.10", ...args], { stdio: "inherit" });
   else execFileSync(localCli, args, { stdio: "inherit" });
 };
-// Demo runs at 120 fps / 2560×1440; Finder loops stay at 60 fps.
+// README exports: 30 fps video, 15/12 fps WebP, capped display resolution.
 const compositions = [
-  ["index.html", "demo", 15, 120],
-  ["compositions/thumbnails.html", "finder-thumbnails", 4, 60],
-  ["compositions/quick-look.html", "quick-look", 3, 60],
-  ["compositions/preview-pane.html", "preview-pane", 3, 60],
+  ["index.html", "demo", 15, 30],
+  ["compositions/thumbnails.html", "finder-thumbnails", 4, 24],
+  ["compositions/quick-look.html", "quick-look", 3, 24],
+  ["compositions/preview-pane.html", "preview-pane", 3, 24],
 ];
 const requested = process.argv.slice(2);
 for (const name of requested) {
@@ -43,9 +43,14 @@ try {
       "-o",
       movie,
     ]);
-    if (name === "demo") await rename(movie, join(root, "../docs/demo.mp4"));
-    // WebP keeps a 60 fps subsample so the README asset stays a sensible size.
-    const webpFps = Math.min(fps, 60);
+    if (name === "demo") {
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", movie,
+        "-vf", "scale=1600:-2", "-c:v", "libx264", "-crf", "23",
+        "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        join(root, "../docs/demo.mp4")], {stdio: "inherit"});
+    }
+    const webpFps = name === "demo" ? 15 : 12;
+    const webpWidth = name === "demo" ? 1280 : 800;
     const framesDir = join(scratch, name + "-frames");
     await mkdir(framesDir, { recursive: true });
     execFileSync(
@@ -55,9 +60,9 @@ try {
         "-loglevel",
         "error",
         "-i",
-        name === "demo" ? join(root, "../docs/demo.mp4") : movie,
+        movie,
         "-vf",
-        `fps=${webpFps}`,
+        `fps=${webpFps},scale=${webpWidth}:-2`,
         join(framesDir, "f%04d.png"),
       ],
       { stdio: "inherit" },
@@ -78,13 +83,16 @@ try {
       [
         "-loop",
         "0",
-        ...(name === "demo" ? ["-lossy", "-q", "82"] : ["-lossless"]),
+        ...(name === "demo" ? ["-lossy", "-q", "65", "-m", "6"] : ["-lossless", "-m", "6"]),
         ...inputs,
         "-o",
         encoded,
       ],
       { stdio: "inherit" },
     );
+    const sizeLimit = (name === "demo" ? 5 : 1) * 1024 * 1024;
+    if ((await stat(encoded)).size > sizeLimit)
+      throw Error(`${name}.webp exceeds its README size budget (${sizeLimit} bytes)`);
     await rename(encoded, join(root, "../docs", name + ".webp"));
   }
 } finally {

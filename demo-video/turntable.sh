@@ -2,7 +2,7 @@
 # Render the 15s Metal turntable used by demo-video/index.html.
 # Usage: ./demo-video/turntable.sh [path-to.glb]
 # Meshopt/quantized AET_Showcase.glb is decoded automatically when needed.
-# Encodes all-intra H.264 so HyperFrames frame-seeks stay smooth.
+# Uses short H.264 keyframe intervals for compact, seekable source footage.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck disable=SC1091
@@ -65,15 +65,18 @@ xcrun swiftc -parse-as-library demo-video/turntable.swift \
   -Xlinker -rpath -Xlinker "$frameworks" \
   -o "$scratch/turntable"
 
-# Hi-res (1488×1336) all-intra 120 fps so HyperFrames can seek every frame without B-frame jitter.
+# Hi-res (1488×1336) 120 fps, with a keyframe every quarter second for seeking.
 "$scratch/turntable" "$prepared" | ffmpeg -hide_banner -loglevel error \
   -framerate 120 -f image2pipe -c:v png -i - \
   -f lavfi -i color=c=0xeceef0:s=1488x1336:r=120 \
-  -filter_complex "[1:v][0:v]overlay=shortest=1:format=auto,format=yuv420p" \
-  -c:v libx264 -crf 12 -preset slow -g 1 -keyint_min 1 -bf 0 -pix_fmt yuv420p -movflags +faststart \
+  -filter_complex "[1:v]drawbox=color=0x1f1f21:t=fill:enable='gte(t,8)*lt(t,9.5)'[background];[background][0:v]overlay=shortest=1:format=auto,format=yuv420p" \
+  -c:v libx264 -crf 18 -preset fast -g 30 -keyint_min 1 -bf 0 -pix_fmt yuv420p -movflags +faststart \
   "$scratch/turntable.mp4"
 
 mv "$scratch/turntable.mp4" demo-video/turntable.mp4
 # Keep a local copy of the rendered AET (or other) model next to the turntable.
-cp -f "$prepared" "demo-video/$(basename "$model")"
+destination="$ROOT/demo-video/$(basename "$model")"
+if [[ "$prepared" != "$destination" ]]; then
+  cp -f "$prepared" "$destination"
+fi
 echo "Wrote demo-video/turntable.mp4 from $(basename "$model")"

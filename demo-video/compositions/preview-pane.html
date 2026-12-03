@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Preview pane · AET_Showcase</title>
+    <title>Finder preview pane · Models</title>
     <script src="../node_modules/gsap/dist/gsap.min.js"></script>
     <style>
       * {
@@ -58,7 +58,7 @@
         background: #d0d0d2;
       }
       #toolbar .nav {
-        color: #8e8e93;
+        color: #65656a;
         font-size: 14px;
       }
       #toolbar .title {
@@ -72,7 +72,7 @@
         height: 22px;
         border-radius: 6px;
         background: #ebebed;
-        color: #8e8e93;
+        color: #65656a;
         font-size: 11px;
         display: flex;
         align-items: center;
@@ -85,7 +85,7 @@
         font-size: 11px;
       }
       #sidebar .group {
-        color: #6e6e73;
+        color: #65656a;
         font-size: 10px;
         font-weight: 600;
         text-transform: uppercase;
@@ -116,7 +116,7 @@
       #list h2 {
         margin: 0 8px 6px;
         font-size: 10px;
-        color: #6e6e73;
+        color: #65656a;
         text-transform: uppercase;
         letter-spacing: 0.4px;
       }
@@ -130,8 +130,9 @@
         font-size: 11.5px;
         color: #3a3a3c;
       }
+      #list .row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
       .row.selected {
-        background: #007aff;
+        background: #0068dd;
         color: white;
       }
       .row img {
@@ -145,7 +146,7 @@
         position: relative;
         background: #eceef0;
       }
-      #clip {
+      .model-clip {
         position: absolute;
         inset: 12px 12px 78px;
         width: calc(100% - 24px);
@@ -165,7 +166,7 @@
         font-size: 13px;
       }
       #meta small {
-        color: #6e6e73;
+        color: #65656a;
         font-size: 11px;
       }
       #footer {
@@ -196,11 +197,12 @@
       #footer .open {
         padding: 5px 16px;
         border-radius: 6px;
-        background: #007aff;
+        background: #0068dd;
         color: white;
         font-size: 12px;
         font-weight: 600;
       }
+      #pointer { position:absolute;left:0;top:0;width:17px;z-index:5;pointer-events:none;transform-origin:1px 1px; }
     </style>
   </head>
   <body>
@@ -213,7 +215,7 @@
       data-duration="3"
       data-fps="60"
     >
-      <div id="window" class="clip" data-start="0" data-duration="3">
+      <div id="window">
         <div id="toolbar">
           <span class="traffic"><i></i><i></i><i></i></span>
           <span class="nav">‹ ›</span>
@@ -235,58 +237,51 @@
         </aside>
         <aside id="list">
           <h2>Name</h2>
-          <div class="row">
-            <img src="../finder/cube.webp" alt="" />cube.gltf
-          </div>
-          <div class="row">
-            <img src="../finder/lumen.webp" alt="" />lumenStudio.glb
-          </div>
-          <div class="row">
-            <img src="../finder/boombox.webp" alt="" />boombox.glb
-          </div>
-          <div class="row selected">
-            <img src="../finder/aet.webp" alt="" />AET_Showcase.glb
-          </div>
-          <div class="row">
-            <img src="../finder/aet.webp" alt="" />AET_Gen2.glb
-          </div>
-          <div class="row">
-            <img src="../finder/studio.webp" alt="" />studio_light.glb
-          </div>
-          <div class="row">
-            <img src="../finder/aet.webp" alt="" />Wheel_Single.glb
-          </div>
+<div id="file-keyboard" class="row selected"><img src="../finder/keyboard.png" alt="" /><span>keyboard_casio_vl-tone.glb</span></div><div id="file-hat" class="row "><img src="../finder/hat.png" alt="" /><span>a_gucci_hat.glb</span></div><div id="file-punsch-roll" class="row "><img src="../finder/punsch-roll.png" alt="" /><span>punsch-roll.glb</span></div>
         </aside>
         <section id="preview">
-          <video
-            id="clip"
-            class="clip"
-            muted
-            playsinline
-            preload="auto"
-            src="../turntable.mp4"
-            data-start="0"
-            data-duration="3"
-            data-track-index="0"
-          ></video>
+          <video id="clip-keyboard" class="clip model-clip" muted playsinline preload="auto" src="../finder/keyboard.mp4" data-start="0" data-duration="1" data-track-index="0"></video>
+          <video id="clip-hat" class="clip model-clip" muted playsinline preload="auto" src="../finder/hat.mp4" data-start="1" data-duration="1" data-track-index="0"></video>
+          <video id="clip-punsch-roll" class="clip model-clip" muted playsinline preload="auto" src="../finder/punsch-roll.mp4" data-start="2" data-duration="1" data-track-index="0"></video>
           <div id="meta">
-            <strong>AET_Showcase.glb</strong>
-            <small>GL Transmission Format - Binary · 1.8 MB</small>
+            <strong>keyboard_casio_vl-tone.glb</strong>
+            <small>GL Transmission Format - Binary · 21.8 MB</small>
           </div>
         </section>
         <div id="footer">
-          <span class="ghost">Options</span>
-          <div class="actions">
-            <span class="cancel">Cancel</span>
-            <span class="open">Open</span>
-          </div>
+          <span>3 items</span>
         </div>
       </div>
+      <svg id="pointer" class="clip" data-start="0" data-duration="3" viewBox="0 0 24 32"><path d="M2 1v25l6-6 5 10 5-3-6-9h9Z" fill="#222" stroke="white" stroke-width="2"/></svg>
     </main>
     <script>
-      window.__timelines = {
-        "preview-pane": gsap.timeline({ paused: true }),
-      };
+      const clock = {time: 0};
+      const timeline = gsap.timeline({paused: true});
+      const names = ['keyboard_casio_vl-tone.glb', 'a_gucci_hat.glb', 'punsch-roll.glb'];
+      const sizes = ['21.8 MB', '10.5 MB', '741 KB'];
+      const root = document.querySelector('main').getBoundingClientRect();
+      const rows = ['keyboard', 'hat', 'punsch-roll'].map(id => document.querySelector('#file-' + id));
+      const points = rows.map(row => {
+        const r = row.getBoundingClientRect();
+        return {x: r.left - root.left + r.width * .5, y: r.top - root.top + r.height * .5};
+      });
+      function draw() {
+        const t = clock.time;
+        const selected = Math.min(2, Math.floor(t));
+        let next = t < 1 ? 1 : 2;
+        let previous = t < 1 ? 0 : 1;
+        let progress = Math.max(0, Math.min(1, (t - (t < 1 ? .65 : 1.65)) / .35));
+        if (t >= 2) { previous = next = 2; }
+        progress = progress * progress * (3 - 2 * progress);
+        gsap.set('#pointer', {x: points[previous].x, y: points[previous].y + (points[next].y - points[previous].y) * progress});
+        rows.forEach((row, index) => row.classList.toggle('selected', index === selected));
+        document.querySelector('#meta strong').textContent = names[selected];
+        document.querySelector('#meta small').textContent = 'GL Transmission Format - Binary · ' + sizes[selected];
+      }
+      timeline.to(clock, {time: 3, duration: 3, ease: 'none', onUpdate: draw});
+      for (const time of [1, 2]) timeline.to('#pointer', {scale: .82, duration: .08, yoyo: true, repeat: 1}, time);
+      window.__timelines = {'preview-pane': timeline};
+      draw();
     </script>
   </body>
 </html>
