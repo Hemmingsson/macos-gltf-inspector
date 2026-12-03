@@ -11,19 +11,19 @@
   "groups": [
     {
       "id": "open",
-      "label": "01 Open"
+      "label": "Open"
     },
     {
       "id": "read",
-      "label": "02 Read"
+      "label": "Read"
     },
     {
       "id": "draw",
-      "label": "03 Draw"
+      "label": "Draw"
     },
     {
       "id": "show",
-      "label": "04 Show"
+      "label": "Show"
     },
     {
       "id": "finder",
