@@ -51,7 +51,7 @@ from the Khronos glTF Sample Renderer.
 macOS 26+ on Apple Silicon.
 
 1. Download [glTFInspector.zip](https://github.com/Hemmingsson/macos-gltf-inspector/releases/latest/download/glTFInspector.zip).
-2. Unzip and open **glTF Inspector.app**. If it is outside **Applications**, the app offers to copy itself there and relaunch. If a copy is already installed, replace it in Finder.
+2. Unzip and open **glTF Inspector.app**.
 3. Open the app once to register Quick Look and thumbnails.
 
 [Release notes](https://github.com/Hemmingsson/macos-gltf-inspector/releases/latest) · [Build from source](docs/development.md)
