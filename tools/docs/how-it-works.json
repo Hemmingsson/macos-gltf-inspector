@@ -70,6 +70,7 @@
     {
       "id": "validator",
       "label": "Validate",
+      "icon": "check",
       "sub": "glTF-Validator",
       "row": 0,
       "col": 2
