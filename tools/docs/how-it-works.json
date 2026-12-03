@@ -4,7 +4,7 @@
   "subtitle": "The summary and the scene load in parallel. Validation starts after the first frame.",
   "dir": "LR",
   "size": "wide",
-  "motion": "none",
+  "motion": "trace",
   "fonts": "system",
   "watermark": false,
   "legend": false,
@@ -19,11 +19,11 @@
     {"id": "summary", "label": "File summary", "sub": "GLTFDocument", "icon": "document", "group": "read", "row": 0, "col": 1},
     {"id": "scene", "label": "Decode scene", "sub": "MetalSceneLoader", "icon": "code", "group": "read", "row": 1, "col": 1},
     {"id": "renderer", "label": "Native Metal port", "sub": "Khronos renderer", "group": "draw", "focal": true, "row": 1, "col": 2},
-    {"id": "settings", "label": "App Group", "sub": "app writes", "kind": "store", "row": 3, "col": 4},
-    {"id": "validator", "label": "Validate", "sub": "glTF-Validator", "row": 2, "col": 2},
+    {"id": "settings", "label": "App Group", "sub": "app writes", "kind": "store", "group": "show", "row": 2, "col": 4},
+    {"id": "validator", "label": "Validate", "sub": "glTF-Validator", "row": 3, "col": 2},
     {"id": "window", "label": "Document window", "sub": "ModelCanvas", "icon": "home", "group": "show", "row": 0, "col": 4},
     {"id": "ql", "label": "Quick Look", "sub": "stored look", "icon": "sun", "group": "show", "row": 1, "col": 4},
-    {"id": "thumb", "label": "Finder thumbnail", "sub": "ThumbnailRenderer", "group": "show", "row": 2, "col": 4}
+    {"id": "thumb", "label": "Finder thumbnail", "sub": "ThumbnailRenderer", "group": "show", "row": 3, "col": 4}
   ],
   "edges": [
     ["file", "summary", "JSON"],
