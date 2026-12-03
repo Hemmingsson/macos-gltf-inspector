@@ -24,7 +24,7 @@
         width: 2560px;
         height: 1440px;
         overflow: hidden;
-        background: #0a0670 url("./assets/readme/tahoe-dark.jpg") center / cover
+        background: #0a0670 url("./assets/readme/sonoma.jpg") center / cover
           no-repeat;
       }
       #app {
@@ -60,17 +60,6 @@
         height: 11px;
         background: #eceff0;
         z-index: 2;
-      }
-      #zoom {
-        position: absolute;
-        left: 912px;
-        top: 13px;
-        width: 45px;
-        background: #f1f2f3;
-        text-align: center;
-        font-weight: 600;
-        line-height: 21px;
-        z-index: 3;
       }
       #inspector-blank {
         position: absolute;
@@ -451,26 +440,77 @@
         z-index: 10;
         pointer-events: none;
       }
-      #demo-controls { position:absolute; left:650px; top:7px; display:flex; gap:5px; z-index:6; }
-      #demo-controls button { border:0; border-radius:7px; padding:7px 9px; background:#eceef0; color:#252527; font:inherit; }
-      #appearance { width:46px; }
-      #projection { width:100px; }
-      #environment { width:80px; }
-      #app.dark::before { content:""; position:absolute; inset:0 0 auto; height:45px; background:#303034; z-index:2; }
-      #environment-panel { position:absolute; left:736px; top:46px; width:240px; padding:14px; border-radius:10px; background:#f6f6f8; box-shadow:0 4px 18px #0004; z-index:7; }
-      #environment-panel h3 { margin:0 0 12px; font-size:13px; }
-      #environment-panel button { border:0; border-radius:6px; padding:7px 10px; font:inherit; }
-      #environment-panel .chosen { background:#0068dd; color:white; }
-      #app.dark { color:#eee; background-color:#262628; }
-      #app.dark :is(#sidebar,#inspector-blank,#material-detail,#mesh-detail,#mesh-detail-open) { background:#242426; color:#eee; }
-      #app.dark :is(#doc-card,.cell,.chips span,.factor-bar,#demo-controls button,#wire-chip) { background:#38383b; color:#eee; }
-      #app.dark :is(.item,.fact dt,.section-title,.identity small,#sidebar h2) { color:#babac0; }
-      #app.dark #zoom { background:#38383b; color:#eeeeee; }
-      #app.dark #doc-card small { color:#bababf; }
-      #app.dark #valid { color:#b9ebc6; }
-      #app.dark #valid .check { color:#6cdb8c; }
+      #app { background: #eceef0; }
+      #sidebar { top:52px; background:#fafafa; }
+      #outline-scroll { position:absolute;inset:8px 8px 56px;overflow:hidden; }
+      .item.mesh, .item.material { color:#1d1d1f; }
+      .item .glyph { color:#6e6e73; }
+      #sidebar.material #wheel { color:#1d1d1f; }
+      #sidebar:not(.material) #wheel .glyph { color:inherit; }
+      #doc-card .doc-icon img { display:none; }
+      #doc-card .doc-icon::before { content:"";width:20px;height:20px;background:#007aff;mask:url("./assets/icons/inspector/view-shaded.svg") center/contain no-repeat; }
+      #valid .check { width:14px;height:14px;flex:none;background:#187331;mask:url("./assets/icons/inspector/status-valid.svg") center/contain no-repeat; }
+      #app.dark #valid .check { background:#6cdb8c; }
+      #inspector-blank, #material-detail, #mesh-detail, #mesh-detail-open { top:52px; }
+      #doc-card { background:#fff; }
+      #doc-card .doc-icon { background:none; color:#007aff; }
+      #doc-card .doc-icon img { width:20px; height:20px; filter:none; }
+      #chrome { position:absolute;inset:0 0 auto;height:52px;z-index:5; }
+      #chrome::before { content:"";position:absolute;inset:0;background:linear-gradient(to right,#fafafa 248px,#eceef0 248px,#eceef0 992px,#fff 992px); }
+      .traffic { position:absolute;left:18px;top:20px;display:flex;gap:8px; }
+      .traffic i { width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001,0 1px 2px #0001; }
+      .traffic i:nth-child(1) { background:#ff6058; } .traffic i:nth-child(2) { background:#ffbd2e; } .traffic i:nth-child(3) { background:#28c840; }
+      .glass, .glass-island { height:32px;border:1px solid #0002;border-radius:18px;background:linear-gradient(#fafbfc,#f1f2f4);box-shadow:inset 0 1px 0 #fff,0 1px 3px #00000008; }
+      #chrome button { font:inherit;color:#171719;cursor:default; }
+      #chrome button img { width:14px;height:14px; }
+      .glass { display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px; }
+      .circle { width:32px;padding:0; }
+      .chevron { width:9px!important;height:9px!important;opacity:.5; }
+      #stage-cluster { position:absolute;left:262px;top:10px;display:flex;gap:8px; }
+      #backdrops { display:flex;align-items:center;gap:8px;padding:0 8px; }
+      #backdrops button { width:20px;height:20px;border:1px solid #0005;border-radius:50%;padding:0; }
+      #backdrop-window { background:conic-gradient(#aaa 25%,#fff 0 50%,#aaa 0 75%,#fff 0) 0 0/8px 8px;outline:1.5px solid #007aff;outline-offset:3px; }
+      #backdrop-white { background:#fff; } #backdrop-dark { background:#292929; }
+      #floor { background:#007aff;border-color:#007aff; } #floor img { filter:brightness(0) invert(1); }
+      #look-cluster { position:absolute;left:530px;top:10px;display:flex;align-items:center; }
+      #look-cluster button { height:30px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;padding:0 10px; }
+      #view-mode { width:116px; } #environment { width:46px; }
+      .island-divider { height:16px;width:1px;background:#0002; }
+      #camera-cluster { position:absolute;right:302px;top:10px;display:flex;gap:8px; }
+      #field-of-view { width:60px; } #zoom { position:static;width:72px;font-weight:400;line-height:normal; }
+      #chrome #projection.engaged { background:#007aff;border-color:#007aff; }
+      #chrome #projection.engaged img { filter:brightness(0) invert(1); }
+      #open-in { position:absolute;right:14px;top:10px; }
+      #menu { left:530px;top:47px; }
+      #environment-panel { position:absolute;left:542px;top:49px;width:260px;padding:16px;border-radius:12px;background:#f8f8faf5;box-shadow:0 0 0 1px #0002,0 8px 24px #0003;z-index:7; }
+      #environment-panel::before { content:"";position:absolute;width:12px;height:12px;left:120px;top:-6px;background:#f8f8fa;rotate:45deg; }
+      .slider-label { display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px; }
+      .slider-label span { color:#65656a;font-variant-numeric:tabular-nums; }
+      .slider-track { height:4px;background:#c5c6c9;border-radius:2px;position:relative;margin:0 0 16px; }
+      .slider-track i { position:absolute;left:50%;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0002,0 1px 3px #0003; }
+      .slider-track.rotation i { left:0; }
+      #environment-panel h3 { font-size:13px;font-weight:400;margin:0 0 8px; }
+      .segments { display:flex;background:#e1e2e5;border-radius:6px;padding:2px;margin-bottom:14px; }
+      .segments button { flex:1;border:0;border-radius:4px;background:none;padding:4px 6px;font:inherit; }
+      .segments .chosen { background:#fff;box-shadow:0 1px 3px #0002; }
+      .tone-mapping { display:flex;align-items:center;justify-content:space-between; }
+      .tone-mapping span:last-child { background:#fff;border-radius:5px;border:1px solid #0002;padding:3px 8px; }
+      #navigation-gizmo { position:absolute;left:264px;bottom:16px;width:76px;height:76px;z-index:4; }
+      #dimensions { position:absolute;right:304px;bottom:16px;padding:6px 12px;display:flex;align-items:center;gap:8px;z-index:4;font-size:12px;font-weight:500; }
+      #dimensions img { width:14px;height:14px;opacity:.55; }
+      #app.dark { color:#eee;background:#202022; }
+      #app.dark #chrome::before { background:linear-gradient(to right,#242426 248px,#202022 248px,#202022 992px,#242426 992px); }
+      #app.dark :is(#sidebar,#inspector-blank,#material-detail,#mesh-detail,#mesh-detail-open) { background:#242426;color:#eee; }
+      #app.dark :is(#doc-card,.cell,.chips span,.factor-bar) { background:#303033;color:#eee; }
+      #app.dark :is(.item,.fact dt,.section-title,.identity small,#sidebar h2,#doc-card small) { color:#bababf; }
       #app.dark #wheel { color:white; }
-      #app.dark #toolbar-fill { background:#303034; }
+      #app.dark :is(.glass,.glass-island) { background:linear-gradient(#3d3d40,#333336);border-color:#ffffff20;box-shadow:inset 0 1px 0 #ffffff12; }
+      #app.dark #look-cluster button { color:#eee; }
+      #app.dark #chrome button { color:#eee; }
+      #app.dark #chrome button img { filter:brightness(0) invert(1); }
+      #app.dark #floor { background:#007aff; }
+      #app.dark #valid { color:#b9ebc6; } #app.dark #valid .check { color:#6cdb8c; }
+      #app.dark #dimensions { color:#eee; } #app.dark #dimensions img { filter:invert(1); }
     </style>
   </head>
   <body>
@@ -484,12 +524,19 @@
       data-fps="120"
     >
       <div id="app">
-      <div id="demo-controls" class="clip" data-start="0" data-duration="15">
-        <button id="appearance" type="button">Light</button>
-        <button id="projection" type="button">Perspective</button>
-        <button id="environment" type="button">Lighting ☀</button>
+      <div id="chrome" class="clip" data-start="0" data-duration="15">
+        <div class="traffic"><i></i><i></i><i></i></div>
+        <div id="stage-cluster"><div id="backdrops" class="glass-island"><button id="backdrop-window" aria-label="Window backdrop"></button><button id="backdrop-white" aria-label="White backdrop"></button><button id="backdrop-dark" aria-label="Dark backdrop"></button></div><button id="floor" class="glass circle" aria-label="Floor"><img src="./assets/icons/inspector/floor-grid.svg" class="" alt="" /></button></div>
+        <div id="look-cluster" class="glass-island"><button id="view-mode"><img src="./assets/icons/inspector/view-shaded.svg" class="" alt="" /><span id="view-mode-label">Shaded</span><img src="./assets/icons/inspector/chevron-down.svg" class="chevron" alt="" /></button><span class="island-divider"></span><button id="environment" aria-label="Lighting"><img src="./assets/icons/inspector/light-env.svg" class="" alt="" /><img src="./assets/icons/inspector/chevron-down.svg" class="chevron" alt="" /></button></div>
+        <div id="camera-cluster"><button id="projection" class="glass circle" aria-label="Projection"><img src="./assets/icons/inspector/proj-perspective.svg" class="" alt="" /></button><button id="field-of-view" class="glass">35° <img src="./assets/icons/inspector/chevron-down.svg" class="chevron" alt="" /></button><button id="zoom" class="glass"><span id="zoom-value">76%</span><img src="./assets/icons/inspector/chevron-down.svg" class="chevron" alt="" /></button></div>
+        <button id="open-in" class="glass circle" aria-label="Open in"><img src="./assets/icons/inspector/open-in.svg" class="" alt="" /></button>
       </div>
-      <div id="environment-panel" class="clip" data-start="0" data-duration="15"><h3>Environment</h3><button id="neutral" class="chosen">Neutral</button> <button id="field">Field</button> <button id="studio">Studio</button></div>
+      <div id="environment-panel" class="clip" data-start="0" data-duration="15">
+        <div class="slider-label">Exposure <span>0.0 EV</span></div><div class="slider-track"><i></i></div>
+        <div class="slider-label">Environment <span>0°</span></div><div class="slider-track rotation"><i></i></div>
+        <h3>Environment</h3><div class="segments"><button id="neutral" class="chosen">Neutral</button><button id="field">Field</button><button id="studio">Studio</button></div>
+        <div class="tone-mapping"><span>Tone mapping</span><span>Neutral ⌃</span></div>
+      </div>
       <video
         id="model"
         class="clip"
@@ -501,8 +548,6 @@
         data-duration="15"
         data-track-index="0"
       ></video>
-      <div id="toolbar-fill" class="clip" data-start="0" data-duration="15"></div>
-      <span id="zoom" class="clip" data-start="0" data-duration="15">208%</span>
       <div
         id="inspector-blank"
         class="clip"
@@ -510,9 +555,10 @@
         data-duration="15"
       ></div>
       <aside id="sidebar" class="clip" data-start="0" data-duration="15">
+        <div id="outline-scroll">
         <div id="doc-card">
           <div class="doc-icon">
-            <img src="./assets/icons/inspector/node-mesh.svg" alt="" />
+            <img src="./assets/icons/inspector/view-shaded.svg" alt="" />
           </div>
           <div>
             <strong>AET_Showcase</strong>
@@ -520,57 +566,29 @@
           </div>
         </div>
         <h2>Scene</h2>
-        <div class="item mesh" id="wheel">
-          <i class="glyph" aria-hidden="true"></i>Wheel_Single
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>Wheel_Double
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>AET_Gen2
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>AET_Gen2.001
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>AET_Gen2.002
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>Wheel_Single.001
-        </div>
-        <div class="item mesh">
-          <i class="glyph" aria-hidden="true"></i>Wheel_Double.001
-        </div>
-        <h2>Materials · 27</h2>
-        <div class="item material">
-          <i class="swatch" style="background: #040404" aria-hidden="true"></i
-          >MI_Rubber_Rough.001
-        </div>
-        <div class="item material" id="paint">
-          <i class="swatch" style="background: #898989" aria-hidden="true"></i
-          >AutonomusWhitePaint
-        </div>
-        <div class="item material">
-          <i class="swatch" style="background: #cad1ee" aria-hidden="true"></i
-          >MI_Metal_Bump_02
-        </div>
-        <div class="item material">
-          <i class="swatch" style="background: #010101" aria-hidden="true"></i
-          >MI_Plastic_Rough
-        </div>
-        <div class="item material">
-          <i class="swatch" style="background: #a80100" aria-hidden="true"></i
-          >MI_Reflector_Traingle_Red
-        </div>
-        <div class="item material">
-          <i class="swatch" style="background: #9c9c9c" aria-hidden="true"></i
-          >MI_Metal_Chrome_01
-        </div>
-        <div class="item material">
-          <i class="swatch" style="background: #000" aria-hidden="true"></i
-          >AutonomusBlackPaint
-        </div>
-        <div id="valid"><span class="check">✓</span>Valid glTF 2.0</div>
+        <div class="item mesh" id="wheel"><i class="glyph" aria-hidden="true"></i>Wheel_Single</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>Wheel_Double</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.010</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.009</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.008</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.007</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.006</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.005</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.004</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.003</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.002</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2.001</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>AET_Gen2</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>Wheel_Single.001</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>Wheel_Single.002</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>Wheel_Double.001</div>
+        <div class="item mesh"><i class="glyph" aria-hidden="true"></i>Wheel_Single.003</div>
+        <h2>Materials</h2>
+        <div class="item material"><i class="swatch" style="background:#040404" aria-hidden="true"></i>MI_Rubber_Rough.001</div>
+        <div class="item material" id="paint"><i class="swatch" style="background:#898989" aria-hidden="true"></i>AutonomusWhitePaint</div>
+        <div class="item material"><i class="swatch" style="background:#cad1ee" aria-hidden="true"></i>MI_Metal_Bump_02</div>
+      </div>
+        <div id="valid"><span class="check" aria-hidden="true"></span>Valid glTF 2.0</div>
       </aside>
       <aside
         id="material-detail"
@@ -731,16 +749,6 @@
           </div>
         </div>
       </aside>
-      <div
-        id="wire-chip"
-        class="clip"
-        data-start="6"
-        data-duration="1.2"
-        data-track-index="3"
-      >
-        <img src="./assets/icons/inspector/view-wireframe.svg" alt="" />Wireframe
-        ⌄
-      </div>
       <div id="menu" class="clip" data-start="0" data-duration="15" data-track-index="3">
         <div id="menu-panel">
           <div class="mode-row" data-mode="shaded">
@@ -792,6 +800,8 @@
           </div>
         </div>
       </div>
+      <svg id="navigation-gizmo" class="clip" data-start="0" data-duration="15" viewBox="0 0 76 76" aria-hidden="true"><g id="gizmo-axes"></g></svg>
+      <div id="dimensions" class="clip glass" data-start="0" data-duration="15"><img src="./assets/icons/inspector/node-mesh.svg" class="" alt="" /><span>7.65 × 4.19 × 2.74 m</span></div>
       <svg
         id="cursor"
         class="clip"

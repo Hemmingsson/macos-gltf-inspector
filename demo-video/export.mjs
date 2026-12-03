@@ -83,7 +83,7 @@ try {
       [
         "-loop",
         "0",
-        ...(name === "demo" ? ["-lossy", "-q", "65", "-m", "6"] : ["-lossless", "-m", "6"]),
+        ...(name === "demo" ? ["-lossy", "-q", "65", "-m", "4"] : ["-lossless", "-m", "6"]),
         ...inputs,
         "-o",
         encoded,
