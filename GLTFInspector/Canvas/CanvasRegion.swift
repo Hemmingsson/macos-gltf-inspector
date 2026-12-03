@@ -40,7 +40,11 @@ struct CanvasRegion<Content: View>: View {
                 case .ready:
                     content()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(DS.Color.Canvas.ground)
+                        .background {
+                            CanvasBackdrop()
+                                .overlay(DS.Color.Canvas.ground.opacity(0.65))
+                                .ignoresSafeArea()
+                        }
                         .ignoresSafeArea()
                         .focusSection()
                         .overlay {
@@ -184,6 +188,20 @@ struct CanvasRegion<Content: View>: View {
     private var bottomOverlayClearance: CGFloat {
         OverlayMetrics.inset + DS.Metrics.navigationGizmoSize + DS.Spacing.xl
     }
+}
+
+/// A subdued desktop blur beneath the transparent renderer, including its toolbar band.
+/// AppKit also supplies the opaque fallback when Reduce Transparency is enabled.
+struct CanvasBackdrop: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .underWindowBackground
+        view.blendingMode = .behindWindow
+        view.state = .active
+        return view
+    }
+
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
 
 /// Reads `viewRotation` from the canvas so camera motion does not rebuild the rest of `CanvasRegion`.

@@ -456,7 +456,7 @@
       #doc-card .doc-icon { background:none; color:#007aff; }
       #doc-card .doc-icon img { width:20px; height:20px; filter:none; }
       #chrome { position:absolute;inset:0 0 auto;height:52px;z-index:5; }
-      #chrome::before { content:"";position:absolute;inset:0;background:linear-gradient(to right,#fafafa 248px,#eceef0 248px,#eceef0 992px,#fff 992px); }
+      #chrome::before { content:"";position:absolute;inset:0;background:linear-gradient(to right in oklab,#fafafa 247px,transparent 247px,transparent 991px,#fff 991px),url("./canvas-backdrop.png") 247px 0 / 744px 720px no-repeat; }
       .traffic { position:absolute;left:18px;top:20px;display:flex;gap:8px; }
       .traffic i { width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001,0 1px 2px #0001; }
       .traffic i:nth-child(1) { background:#ff6058; } .traffic i:nth-child(2) { background:#ffbd2e; } .traffic i:nth-child(3) { background:#28c840; }
@@ -499,7 +499,7 @@
       #dimensions { position:absolute;right:304px;bottom:16px;padding:6px 12px;display:flex;align-items:center;gap:8px;z-index:4;font-size:12px;font-weight:500; }
       #dimensions img { width:14px;height:14px;opacity:.55; }
       #app.dark { color:#eee;background:#202022; }
-      #app.dark #chrome::before { background:linear-gradient(to right,#242426 248px,#202022 248px,#202022 992px,#242426 992px); }
+      #app.dark #chrome::before { background:linear-gradient(to right in oklab,#242426 247px,#1f1f21 247px,#1f1f21 991px,#242426 991px); }
       #app.dark :is(#sidebar,#inspector-blank,#material-detail,#mesh-detail,#mesh-detail-open) { background:#242426;color:#eee; }
       #app.dark :is(#doc-card,.cell,.chips span,.factor-bar) { background:#303033;color:#eee; }
       #app.dark :is(.item,.fact dt,.section-title,.identity small,#sidebar h2,#doc-card small) { color:#bababf; }

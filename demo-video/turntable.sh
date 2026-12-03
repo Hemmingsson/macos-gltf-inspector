@@ -66,10 +66,16 @@ xcrun swiftc -parse-as-library demo-video/turntable.swift \
   -o "$scratch/turntable"
 
 # Retina canvas at 60 fps, with a keyframe every quarter second for seeking.
+# Bake the subdued wallpaper blur once, shared by the footage and the toolbar in HTML.
+# Video has no alpha, so both must sample the same full-height canvas backdrop.
+ffmpeg -y -hide_banner -loglevel error -i demo-video/assets/readme/sonoma.jpg \
+  -vf "scale=1488:1440:force_original_aspect_ratio=increase,crop=1488:1440,gblur=sigma=100,format=rgb24,drawbox=color=0xeceef1@0.94:t=fill" \
+  -frames:v 1 demo-video/canvas-backdrop.png
+
 "$scratch/turntable" "$prepared" demo-video/model-metrics.json | ffmpeg -hide_banner -loglevel error \
   -framerate 60 -f image2pipe -c:v png -i - \
-  -f lavfi -i color=c=0xeceef0:s=1488x1336:r=60 \
-  -filter_complex "[1:v]drawbox=color=0x1f1f21:t=fill:enable='gte(t,8)*lt(t,9.5)'[background];[background][0:v]overlay=shortest=1:format=auto,format=yuv420p" \
+  -loop 1 -framerate 60 -i demo-video/canvas-backdrop.png \
+  -filter_complex "[1:v]crop=1488:1336:0:104,drawbox=color=0x1f1f21:t=fill:enable='gte(t,8)*lt(t,9.5)'[background];[background][0:v]overlay=shortest=1:format=auto,format=yuv420p" \
   -c:v libx264 -crf 18 -preset fast -g 15 -keyint_min 1 -bf 0 -pix_fmt yuv420p -movflags +faststart \
   "$scratch/turntable.mp4"
 
