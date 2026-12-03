@@ -4,7 +4,7 @@
 
 # glTF Inspector
 
-Open and inspect `.glb` and `.gltf` models on your Mac.
+Open and inspect `.glb` and `.gltf` models on your Mac. <br>
 Preview them in Finder with Quick Look and thumbnails.
 
 <a href="https://github.com/Hemmingsson/macos-gltf-inspector/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-gltf-inspector?label=latest" alt="Latest version"></a>
@@ -12,6 +12,9 @@ Preview them in Finder with Quick Look and thumbnails.
 <img src="https://img.shields.io/badge/Swift-native-F05138" alt="Native Swift app">
 
 </div>
+
+<br>
+<br>
 
 Native Swift macOS app for opening [glTF 2.0](https://www.khronos.org/gltf/) models with
 Metal. The app, Quick Look, and Finder thumbnails share one renderer with shading adapted
