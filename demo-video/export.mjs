@@ -14,9 +14,10 @@ const runHyperframes = (args) => {
     execFileSync("node", [skillCli, "--cli-version", "0.10.10", ...args], { stdio: "inherit" });
   else execFileSync(localCli, args, { stdio: "inherit" });
 };
-// README exports: 30 fps video, 15/12 fps WebP, capped display resolution.
+// README demo: Full HD, 24 fps video and lossless 24 fps WebP.
+// Finder previews keep their compact rates and dimensions.
 const compositions = [
-  ["index.html", "demo", 15, 30],
+  ["index.html", "demo", 15, 24],
   ["compositions/thumbnails.html", "finder-thumbnails", 4, 24],
   ["compositions/quick-look.html", "quick-look", 3, 24],
   ["compositions/preview-pane.html", "preview-pane", 3, 24],
@@ -31,42 +32,51 @@ try {
   for (const [composition, name, seconds, fps] of compositions) {
     if (requested.length && !requested.includes(name)) continue;
     const movie = join(scratch, name + ".mp4");
-    runHyperframes([
-      "render",
-      ".",
-      "-c",
-      composition,
-      "--quality",
-      "looks",
-      "--fps",
-      String(fps),
-      "-o",
-      movie,
-    ]);
-    if (name === "demo") {
-      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", movie,
-        "-vf", "scale=1600:-2", "-c:v", "libx264", "-crf", "23",
-        "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-        join(root, "../docs/demo.mp4")], {stdio: "inherit"});
-    }
-    const webpFps = name === "demo" ? 15 : 12;
-    const webpWidth = name === "demo" ? 1280 : 800;
+    const webpFps = name === "demo" ? 24 : 12;
     const framesDir = join(scratch, name + "-frames");
-    await mkdir(framesDir, { recursive: true });
-    execFileSync(
-      "ffmpeg",
-      [
-        "-y",
-        "-loglevel",
-        "error",
-        "-i",
+    if (name === "demo") {
+      // Capture the current composition directly so both deliverables use
+      // clean browser frames at native resolution.
+      runHyperframes([
+        "render", ".", "-c", composition,
+        "--format", "png-sequence",
+        "--video-frame-format", "png",
+        "--fps", String(fps),
+        "--resolution", "landscape",
+        "-o", framesDir,
+      ]);
+      const frameFiles = (await readdir(framesDir))
+        .filter((file) => file.endsWith(".png"))
+        .sort();
+      if (frameFiles.length !== fps * seconds)
+        throw Error(`Incomplete render of ${composition}: ${frameFiles.length} frames`);
+      const firstFrameNumber = frameFiles[0].match(/(\d+)\.png$/)?.[1];
+      const sequencePattern = frameFiles[0].replace(/\d+\.png$/, "%06d.png");
+      if (!firstFrameNumber || sequencePattern === frameFiles[0])
+        throw Error(`Unexpected frame filename: ${frameFiles[0]}`);
+      execFileSync("ffmpeg", [
+        "-y", "-loglevel", "error",
+        "-framerate", String(fps),
+        "-start_number", String(Number(firstFrameNumber)),
+        "-i", join(framesDir, sequencePattern),
+        "-frames:v", String(frameFiles.length),
+        "-c:v", "libx264", "-crf", "15", "-preset", "slow",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         movie,
-        "-vf",
-        `fps=${webpFps},scale=${webpWidth}:-2`,
-        join(framesDir, "f%04d.png"),
-      ],
-      { stdio: "inherit" },
-    );
+      ], { stdio: "inherit" });
+      await rename(movie, join(root, "../docs/demo.mp4"));
+    } else {
+      runHyperframes([
+        "render", ".", "-c", composition,
+        "--quality", "looks", "--fps", String(fps), "-o", movie,
+      ]);
+      await mkdir(framesDir, { recursive: true });
+      execFileSync(
+        "ffmpeg",
+        ["-y", "-loglevel", "error", "-i", movie, "-vf", `fps=${webpFps},scale=800:-2`, join(framesDir, "f%04d.png")],
+        { stdio: "inherit" },
+      );
+    }
     const frames = (await readdir(framesDir))
       .filter((file) => file.endsWith(".png"))
       .sort();
@@ -76,6 +86,7 @@ try {
     const inputs = frames.flatMap((file, i) => [
       "-d",
       String(Math.round(((i + 1) * 1000) / webpFps) - Math.round((i * 1000) / webpFps)),
+      ...(name === "demo" ? ["-lossless", "-exact"] : []),
       join(framesDir, file),
     ]);
     execFileSync(
@@ -83,15 +94,33 @@ try {
       [
         "-loop",
         "0",
-        ...(name === "demo" ? ["-lossy", "-q", "65", "-m", "4"] : ["-lossless", "-m", "6"]),
+        ...(name === "demo" ? ["-m", "6"] : ["-lossless", "-m", "6"]),
         ...inputs,
         "-o",
         encoded,
       ],
       { stdio: "inherit" },
     );
-    const sizeLimit = (name === "demo" ? 5 : 1) * 1024 * 1024;
-    if ((await stat(encoded)).size > sizeLimit)
+    if (name === "demo") {
+      // Check decoded canvas pixels against the exact PNGs used for encoding.
+      // Frames from separate browser renders can differ slightly, so compare
+      // against this render while its clean sources are still available.
+      for (const index of [0, 119, 239, 359]) {
+        const source = execFileSync("ffmpeg", [
+          "-v", "error", "-i", join(framesDir, frames[index]),
+          "-f", "rawvideo", "-pix_fmt", "rgba", "pipe:1",
+        ], { maxBuffer: 16 * 1024 * 1024 });
+        const decoded = execFileSync("ffmpeg", [
+          "-v", "error", "-ignore_loop", "1", "-i", encoded,
+          "-vf", `select=eq(n\\,${index})`,
+          "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgba", "pipe:1",
+        ], { maxBuffer: 16 * 1024 * 1024 });
+        if (!source.equals(decoded))
+          throw Error(`Lossless WebP pixel mismatch at frame ${index + 1}`);
+      }
+    }
+    const sizeLimit = 1 * 1024 * 1024;
+    if (name !== "demo" && (await stat(encoded)).size > sizeLimit)
       throw Error(`${name}.webp exceeds its README size budget (${sizeLimit} bytes)`);
     await rename(encoded, join(root, "../docs", name + ".webp"));
   }
